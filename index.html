@@ -1,0 +1,298 @@
+<html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>I Love You Malia ❤️</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        /* Custom Cursor */
+        cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' style='font-size:24px'><text y='20'>❤️</text></svg>"), auto;
+    }
+
+    body {
+        overflow: hidden;
+        color: white;
+        background: #000;
+    }
+
+    .page {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+        transition: opacity 0.5s ease-in-out;
+    }
+
+    .active {
+        display: flex;
+    }
+
+    /* GRADIENTS */
+    #login { background: linear-gradient(135deg, #ff4f9a, #ff85b3, #ffc2d9); }
+    #main { background: linear-gradient(135deg, #ff4f9a, #ff85b3, #ffc2d9); }
+    #forever { background: linear-gradient(135deg, #ff5ca8, #ff85c1, #ffb3d9); }
+    #favorite { background: linear-gradient(135deg, #ff6a88, #ff99ac); }
+    #happy { background: linear-gradient(135deg, #36d1dc, #5b86e5); }
+    #letter { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+    #reasons { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+
+    .glass-box {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 40px;
+        border-radius: 30px;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        max-width: 900px;
+        width: 90%;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    h1 {
+        font-size: 3.5rem;
+        margin-bottom: 15px;
+        text-shadow: 0 0 15px white;
+    }
+
+    p {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    input {
+        display: block;
+        margin: 15px auto;
+        padding: 12px 20px;
+        width: 280px;
+        border: none;
+        border-radius: 25px;
+        outline: none;
+        font-size: 1rem;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        cursor: text; /* Allow text cursor on inputs */
+    }
+
+    .glow-btn {
+        margin: 10px;
+        padding: 15px 35px;
+        border: none;
+        border-radius: 50px;
+        background: #ff007f;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: bold;
+        transition: 0.3s;
+        box-shadow: 0 0 15px #ff007f;
+    }
+
+    .glow-btn:hover { transform: scale(1.1); box-shadow: 0 0 25px #ff007f; }
+
+    .back-btn {
+        position: absolute;
+        top: 25px;
+        left: 25px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 20px;
+        background: white;
+        color: #ff007f;
+        font-weight: bold;
+        z-index: 100;
+    }
+
+    /* ANIMATIONS & EFFECTS */
+    .heart {
+        position: absolute;
+        pointer-events: none;
+        color: white;
+        animation: rise linear forwards;
+    }
+
+    .rose, .flower-bloom {
+        position: absolute;
+        pointer-events: none;
+        animation: floatRose linear forwards;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+
+    @keyframes rise {
+        from { transform: translateY(100vh) scale(0.5); opacity: 1; }
+        to { transform: translateY(-100px) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes floatRose {
+        from { transform: translateY(0) rotate(0deg); opacity: 1; }
+        to { transform: translateY(-200px) rotate(360deg); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+        h1 { font-size: 2.2rem; }
+        input { width: 85%; }
+        p { font-size: 1rem; }
+    }
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="page active" id="login">
+    <div class="glass-box">
+        <h1>For Malia's Eyes Only ❤️</h1>
+        <input id="first" placeholder="First Name">
+        <input id="last" placeholder="Last Name">
+        <input id="pass" type="password" placeholder="Password (My nickname for you)">
+        <button class="glow-btn" onclick="checkLogin()">Enter My Heart</button>
+    </div>
+</div>
+
+<!-- MAIN PAGE -->
+<div class="page" id="main">
+    <h1>I LOVE YOU MALIA ❤️</h1>
+    <div class="button-group">
+        <button class="glow-btn" onclick="showPage('forever')">Forever ❤️</button>
+        <button class="glow-btn" onclick="showPage('favorite')">My Favorite Person 💖</button>
+        <button class="glow-btn" onclick="showPage('happy')">You Make Me Happy 🌸</button>
+        <button class="glow-btn" onclick="showPage('letter')">Love Letter 💌</button>
+        <button class="glow-btn" onclick="showPage('reasons')">Reasons 🌹</button>
+    </div>
+</div>
+
+<!-- FOREVER PAGE -->
+<div class="page" id="forever">
+    <button class="back-btn" onclick="showPage('main')">← Back</button>
+    <div class="glass-box">
+        <h1>Forever ❤️</h1>
+        <p>Malia, I promise to stay with you through every season of life. No matter where we go or what we face, my heart has found its home in you.</p>
+    </div>
+</div>
+
+<!-- FAVORITE PAGE -->
+<div class="page" id="favorite">
+    <button class="back-btn" onclick="showPage('main')">← Back</button>
+    <div class="glass-box">
+        <h1>My Favorite Person 💖</h1>
+        <p>Out of everyone else, you are the only person that I'll ever want. You are my best friend, my favorite person to be around, and the sun to my solar system.</p>
+    </div>
+</div>
+
+<!-- HAPPY PAGE (Virtual Bouquet enabled here) -->
+<div class="page" id="happy" onclick="createFlower(event)">
+    <button class="back-btn" onclick="showPage('main')">← Back</button>
+    <div class="glass-box">
+        <h1>You Make Me Happy 🌸</h1>
+        <p>Every second I spend with you, every message, every voice note... getting to be around you fills me with so much joy.</p>
+        <p><i>(Tap anywhere to plant a flower for our bouquet)</i></p>
+    </div>
+</div>
+
+<!-- LETTER PAGE -->
+<div class="page" id="letter">
+    <button class="back-btn" onclick="showPage('main')">← Back</button>
+    <div class="glass-box">
+        <h1>Love Letter 💌</h1>
+        <p style="text-align: left; font-size: 1.1rem;">Dear Malia,<br><br>I needed to find a way to express my love for you. I needed to find something that couldn't die, something eternal like my love. This website is my way of making sure my feelings are always here for you to see. You are beautiful, funny, smart, and kind. Thank you for being a part of my life. I pray that I can always be a part of yours. I adore, value, and treasure you so much.</p>
+        <p><i>Love Always, Tyreek</i></p>
+    </div>
+</div>
+
+<!-- REASONS PAGE -->
+<div class="page" id="reasons">
+    <button class="back-btn" onclick="showPage('main')">← Back</button>
+    <div class="glass-box">
+        <h1>Reasons Why 🌹</h1>
+        <ul style="list-style:none; text-align:left; max-width:600px; margin:0 auto;">
+            <li style="font-size:1.3rem; margin-bottom:15px;">✨ Your laugh makes me forget all my problems.</li>
+            <li style="font-size:1.3rem; margin-bottom:15px;">✨ You understand me like nobody else.</li>
+            <li style="font-size:1.3rem; margin-bottom:15px;">✨ The cute way that you blush when I compliment you.</li>
+            <li style="font-size:1.3rem; margin-bottom:15px;">✨ Every moment with you brings me joy.</li>
+            <li style="font-size:1.3rem; margin-bottom:15px;">✨ You make me want to be the best version of myself.</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function checkLogin() {
+        const first = document.getElementById("first").value.trim().toLowerCase();
+        const last = document.getElementById("last").value.trim().toLowerCase();
+        const pass = document.getElementById("pass").value.trim();
+
+        if (first === "malia" && last === "frederick" && pass === "Lia") {
+            showPage('main');
+            startHearts();
+        } else {
+            alert("Incorrect Login 💔");
+        }
+    }
+
+    function showPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    /* VIRTUAL BOUQUET LOGIC */
+    function createFlower(e) {
+        const flowers = ['🌸', '🌷', '🌹', '🌻', '🌼', '🌺'];
+        const flower = document.createElement("div");
+        flower.classList.add("flower-bloom");
+        flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+        flower.style.left = e.clientX + "px";
+        flower.style.top = e.clientY + "px";
+        flower.style.fontSize = "30px";
+        flower.style.animationDuration = "3s";
+        document.getElementById('happy').appendChild(flower);
+        setTimeout(() => flower.remove(), 3000);
+    }
+
+    function startHearts() {
+        document.addEventListener("mousemove", (e) => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤";
+            heart.style.left = e.clientX + "px";
+            heart.style.top = e.clientY + "px";
+            heart.style.fontSize = (Math.random() * 15 + 10) + "px";
+            heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        });
+    }
+
+    function createRose() {
+        if(document.getElementById('forever').classList.contains('active')) {
+            const rose = document.createElement("div");
+            rose.classList.add("rose");
+            rose.innerHTML = "🌹";
+            rose.style.left = Math.random() * window.innerWidth + "px";
+            rose.style.top = "100vh";
+            rose.style.fontSize = "25px";
+            rose.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            document.getElementById('forever').appendChild(rose);
+            setTimeout(() => rose.remove(), 5000);
+        }
+    }
+    setInterval(createRose, 400);
+
+    document.addEventListener("keypress", (e) => {
+        if(e.key === "Enter" && document.getElementById('login').classList.contains('active')) {
+            checkLogin();
+        }
+    });
+</script>
+
+</body>
+</html>
